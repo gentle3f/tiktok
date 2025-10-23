@@ -16,7 +16,7 @@
       --muted:#9aa0a6;
       --text:#ffffff;
       --accent:#e53935; /* 紅 */
-      --accent-2:#00f0a8; /* 螢光綠點綴 */
+      --accent-2:#00f0a8; /* 螢光綠 */
       --max:1100px;
     }
     *{box-sizing:border-box}
@@ -28,7 +28,12 @@
     .sub{color:var(--muted)}
     .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding:24px 0}
     .poster{background:var(--card);border:1px solid #242424;border-radius:16px;padding:12px}
-    .poster iframe{width:100%;height:72vh;border:0;border-radius:10px;background:#111}
+    .poster iframe,
+    .poster embed{
+      width:100%;
+      height:82vh; /* 單頁 A4 幾乎全見 */
+      border:0;border-radius:10px;background:#111;
+    }
     .poster .dl{display:flex;gap:8px;margin-top:10px}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:14px 18px;border-radius:12px;font-weight:700;border:1px solid transparent;transition:.2s}
     .btn-primary{background:var(--accent);border-color:var(--accent)}
@@ -45,56 +50,71 @@
     .card{background:var(--card);border:1px solid #242424;border-radius:14px;padding:18px}
     .list{margin:0;padding-left:1.1em}
     .list li{margin:.25rem 0}
-    .cta{position:sticky;bottom:16px;background:linear-gradient(90deg,#e53935, #ff3b30);padding:14px;border-radius:16px;display:flex;gap:14px;align-items:center;justify-content:center;box-shadow:0 6px 30px rgba(229,57,53,.35)}
-    .cta .btn{background:#111;border-color:#111}
     footer{color:#9aa0a6;padding:30px 0;text-align:center;font-size:13px}
+
+    /* 新增：徽章列、CTA 在徽章後 */
+    .badge{display:inline-block;padding:4px 8px;border:1px solid #2b2b2b;border-radius:999px;color:#cbd5e1;font-size:12px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .hero-cta{margin-top:14px}
+
+    /* 手機調整 */
     @media (max-width:980px){
       .hero{grid-template-columns:1fr}
-      .poster iframe{height:62vh}
+      .poster iframe{height:86vh}
       .grid{grid-template-columns:1fr}
       .kpis{grid-template-columns:1fr 1fr}
     }
-    /* 小細節 */
-    .badge{display:inline-block;padding:4px 8px;border:1px solid #2b2b2b;border-radius:999px;color:#cbd5e1;font-size:12px}
-    .hint{color:#bdbdbd;font-size:13px}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div class="brand">免費上架抖音團購商城</div>
-      <div class="sub">餐飲與酒店專屬・$0 上架｜7–14 日上線｜T+7 回款</div>
+      <div class="sub">餐飲與酒店專屬・$0 上架 ｜ 7–14 日上線 ｜ T+7 回款</div>
     </header>
 
     <section class="hero">
-      <!-- 海報（PDF 置中展示） -->
+      <!-- 左：PDF 海報（單頁、滿版、無工具列） -->
       <div class="poster">
-        <!-- 把 PDF 檔放同一個資料夾；如有外部網址亦可直接替換 src -->
-        <iframe title="活動海報" src="douyin_flyer_heisei_neonbg_qr.pdf#view=FitH"></iframe>
+        <iframe
+          title="活動海報"
+          src="douyin_flyer_heisei_neonbg_qr.pdf#toolbar=0&navpanes=0&scrollbar=0&zoom=page-fit&view=Fit">
+        </iframe>
         <div class="dl">
           <a class="btn btn-ghost" href="douyin_flyer_heisei_neonbg_qr.pdf" download>下載 PDF</a>
           <a class="btn btn-ghost" href="douyin_flyer_heisei_neonbg_qr.pdf" target="_blank" rel="noopener">在新視窗開啟</a>
         </div>
       </div>
 
-      <!-- 右側簡述＋主 CTA -->
+      <!-- 右：文案＋徽章列＋（其後）WhatsApp 按鈕 -->
       <div>
         <p class="lead">搶佔 <b>6 億＋</b> 流量紅利，讓你的餐廳上榜抖音《吃喝玩樂榜》。免費代辦上架、流程透明、結算安全。</p>
+
         <div class="kpis">
           <div class="kpi"><b>HK 300 萬</b><br><span class="hint">香港活躍用戶</span></div>
           <div class="kpi"><b>7–14 日</b><br><span class="hint">完成上線</span></div>
           <div class="kpi"><b>T+7</b><br><span class="hint">資金回款</span></div>
         </div>
-        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn btn-primary" href="https://wa.me/85296665858?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%85%8D%E8%B2%BB%E5%8D%94%E5%8A%A9%E4%B8%8A%E6%9E%B6%E6%8A%96%E9%9F%B3%E5%9C%98%E8%B3%BC" target="_blank" rel="noopener">WhatsApp 一鍵查詢</a>
+
+        <!-- 三個重點（徽章列） -->
+        <div class="badges">
           <span class="badge">$0 上架費</span>
           <span class="badge">官方授權渠道</span>
           <span class="badge">短片＋直播＋團購</span>
         </div>
+
+        <!-- WhatsApp CTA（跟在徽章之後） -->
+        <div class="hero-cta">
+          <a class="btn btn-primary"
+             href="https://wa.me/85296665858?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%85%8D%E8%B2%BB%E5%8D%94%E5%8A%A9%E4%B8%8A%E6%9E%B6%E6%8A%96%E9%9F%B3%E5%9C%98%E8%B3%BC"
+             target="_blank" rel="noopener">
+            WhatsApp 一鍵查詢
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- 詳情區塊 -->
+    <!-- 詳情 -->
     <section class="sec">
       <div class="grid">
         <div class="card">
@@ -115,18 +135,12 @@
             <li>7–14 日完成上架</li>
             <li>T+7 回款入帳</li>
           </ol>
-          <p class="hint" style="margin-top:10px">開放範圍：只限香港及澳門地區｜適用類別：餐廳／酒店／旅遊景點</p>
+          <p class="muted" style="color:#9aa0a6;margin-top:10px">
+            開放範圍：只限香港及澳門地區｜適用類別：餐廳／酒店／旅遊景點
+          </p>
         </div>
       </div>
     </section>
-
-    <!-- 強 CTA（固定在底，手機特別好按） -->
-    <div class="cta">
-      <div>即刻用 WhatsApp 聯絡：<b>9666 5858</b>（Gentle 許正道）</div>
-      <a class="btn" href="https://wa.me/85296665858?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%85%8D%E8%B2%BB%E5%8D%94%E5%8A%A9%E4%B8%8A%E6%9E%B6%E6%8A%96%E9%9F%B3%E5%9C%98%E8%B3%BC" target="_blank" rel="noopener" aria-label="以 WhatsApp 查詢">
-        打開 WhatsApp 查詢
-      </a>
-    </div>
 
     <footer>
       © <span id="y"></span> Gentle — 免費上架抖音團購商城（餐飲酒店專屬代辦）
@@ -134,7 +148,6 @@
   </div>
 
   <script>
-    // 年份
     document.getElementById('y').textContent = new Date().getFullYear();
   </script>
 </body>
